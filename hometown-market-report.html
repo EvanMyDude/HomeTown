@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HomeTown Market Analysis Report — North Richland Hills, TX</title>
+<style>
+  /* ─── Base Reset & Typography ─── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 15px; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #1a1a2e;
+    background: #f7f8fa;
+    line-height: 1.6;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ─── Layout ─── */
+  .report-container { max-width: 1000px; margin: 0 auto; padding: 2rem 1.5rem; }
+  section { margin-bottom: 2.5rem; }
+
+  /* ─── Color Palette ─── */
+  :root {
+    --navy: #1a365d;
+    --navy-light: #2a4a7f;
+    --gold: #d4a843;
+    --gold-light: #f5e6c4;
+    --bg: #f7f8fa;
+    --white: #ffffff;
+    --gray-100: #f1f3f5;
+    --gray-200: #e2e6ea;
+    --gray-300: #ced4da;
+    --gray-500: #6c757d;
+    --gray-700: #495057;
+    --green: #28a745;
+    --orange: #fd7e14;
+    --red: #dc3545;
+  }
+
+  /* ─── Header ─── */
+  .report-header {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    color: var(--white);
+    padding: 2.5rem 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .report-header::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    background: rgba(212, 168, 67, 0.08);
+    border-radius: 50%;
+  }
+  .report-header h1 { font-size: 2rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .report-header .subtitle { font-size: 1.1rem; opacity: 0.85; margin-bottom: 1rem; }
+  .badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .badge-gold { background: var(--gold); color: var(--navy); }
+  .badge-active { background: var(--green); color: var(--white); }
+  .badge-pending { background: var(--orange); color: var(--white); }
+
+  /* ─── Section Headers ─── */
+  .section-header {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--navy);
+    border-bottom: 3px solid var(--gold);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-subheader {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--navy-light);
+    margin-bottom: 0.75rem;
+  }
+
+  /* ─── Stats Grid ─── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .stat-card .stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .stat-card .stat-label {
+    font-size: 0.75rem;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 0.25rem;
+  }
+
+  /* ─── Narrative ─── */
+  .narrative { font-size: 0.95rem; color: var(--gray-700); line-height: 1.7; }
+  .narrative p { margin-bottom: 1rem; }
+
+  /* ─── Price Distribution Chart ─── */
+  .price-chart {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin: 1.5rem 0;
+  }
+  .price-bar-container { display: flex; align-items: end; gap: 6px; height: 120px; padding-top: 10px; }
+  .price-bar-wrapper { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+  .price-bar {
+    width: 100%;
+    border-radius: 4px 4px 0 0;
+    min-height: 8px;
+    position: relative;
+  }
+  .price-bar-label {
+    font-size: 0.55rem;
+    color: var(--gray-500);
+    text-align: center;
+    line-height: 1.1;
+    word-break: break-all;
+  }
+  .price-bar-value {
+    font-size: 0.6rem;
+    font-weight: 600;
+    color: var(--navy);
+    text-align: center;
+  }
+
+  /* ─── Property Cards ─── */
+  .property-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    position: relative;
+    transition: box-shadow 0.2s;
+  }
+  .property-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .property-card.top-pick {
+    border: 2px solid var(--gold);
+    box-shadow: 0 2px 12px rgba(212, 168, 67, 0.15);
+  }
+  .property-card .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .property-card .address {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .property-card .address a { color: var(--navy); text-decoration: none; border-bottom: 1px dashed var(--gold); }
+  .property-card .address a:hover { color: var(--navy-light); border-bottom-style: solid; }
+  .property-card .price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  /* ─── Property Stats Row ─── */
+  .prop-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .prop-stat {
+    font-size: 0.85rem;
+    color: var(--gray-700);
+    background: var(--gray-100);
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+  }
+  .prop-stat strong { color: var(--navy); }
+
+  /* ─── Score Breakdown Bar ─── */
+  .score-breakdown {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin: 0.75rem 0;
+    flex-wrap: wrap;
+  }
+  .score-category {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    min-width: 80px;
+  }
+  .score-category .cat-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    letter-spacing: 0.03em;
+    margin-bottom: 4px;
+  }
+  .score-bar-bg {
+    width: 100%;
+    height: 8px;
+    background: var(--gray-200);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+  }
+  .score-category .cat-score {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-top: 2px;
+  }
+
+  /* ─── Composite Score Badge ─── */
+  .composite-score {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--navy);
+    color: var(--white);
+    padding: 0.4rem 1rem;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .composite-score.gold-score {
+    background: linear-gradient(135deg, var(--gold), #c4943a);
+    color: var(--navy);
+  }
+
+  /* ─── Analysis Text ─── */
+  .analysis-text {
+    font-size: 0.9rem;
+    color: var(--gray-700);
+    line-height: 1.6;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--gray-100);
+  }
+
+  /* ─── Top Pick Banner ─── */
+  .top-pick-banner {
+    position: absolute;
+    top: 12px;
+    right: -6px;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.2rem 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .top-pick-banner::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    right: 0;
+    border: 3px solid #b8922e;
+    border-left-color: transparent;
+    border-bottom-color: transparent;
+  }
+
+  /* ─── Buyer Profile ─── */
+  .buyer-profile {
+    background: var(--gold-light);
+    border-left: 3px solid var(--gold);
+    padding: 0.75rem 1rem;
+    margin-top: 0.75rem;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.85rem;
+  }
+  .buyer-profile strong { color: var(--navy); }
+
+  /* ─── Image Placeholder ─── */
+  .img-placeholder {
+    background: linear-gradient(135deg, var(--gray-100), var(--gray-200));
+    border-radius: 8px;
+    padding: 2rem 1rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .img-placeholder .placeholder-icon { font-size: 2rem; opacity: 0.4; }
+  .img-placeholder .placeholder-text { font-size: 0.8rem; color: var(--gray-500); }
+  .view-listing-btn {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--white);
+    padding: 0.4rem 1rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .view-listing-btn:hover { background: var(--navy-light); }
+
+  /* ─── Comparison Table ─── */
+  .comparison-table-wrapper { overflow-x: auto; margin: 1rem 0; }
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+  .comparison-table th {
+    background: var(--navy);
+    color: var(--white);
+    padding: 0.6rem 0.5rem;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+  }
+  .comparison-table td {
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--gray-200);
+    vertical-align: middle;
+  }
+  .comparison-table tr:nth-child(even) { background: var(--gray-100); }
+  .comparison-table tr.top-row { background: var(--gold-light) !important; }
+  .comparison-table tr.pending-row { border-left: 3px solid var(--orange); }
+  .comparison-table tr:hover { background: #e8ecf1; }
+
+  /* ─── Methodology ─── */
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .method-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    padding: 1rem;
+  }
+  .method-card h4 {
+    color: var(--navy);
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .method-card .weight-badge {
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 0.7rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 10px;
+    font-weight: 700;
+  }
+  .method-card ul { list-style: none; padding: 0; }
+  .method-card li {
+    font-size: 0.8rem;
+    color: var(--gray-700);
+    padding: 0.2rem 0;
+    padding-left: 1rem;
+    position: relative;
+  }
+  .method-card li::before {
+    content: '\2022';
+    color: var(--gold);
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+  }
+
+  /* ─── Footer ─── */
+  .report-footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.7);
+    padding: 1.5rem 2rem;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    line-height: 1.7;
+    margin-top: 2rem;
+  }
+  .report-footer strong { color: var(--white); }
+
+  /* ─── Rank Circle ─── */
+  .rank-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .rank-1 { background: var(--gold); color: var(--navy); }
+  .rank-2 { background: #c0c0c0; color: #333; }
+  .rank-3 { background: #cd7f32; color: #fff; }
+  .rank-other { background: var(--gray-200); color: var(--gray-700); }
+
+  /* ─── Print Styles ─── */
+  @media print {
+    @page { size: letter; margin: 0.6in; }
+    body { background: white; font-size: 13px; }
+    .report-container { max-width: 100%; padding: 0; }
+    .property-card { page-break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+    .section-header { page-break-before: always; }
+    .section-header:first-of-type { page-break-before: auto; }
+    .report-header { page-break-before: auto; border-radius: 0; }
+    .stats-grid { page-break-inside: avoid; }
+    .comparison-table-wrapper { page-break-inside: avoid; }
+    .method-grid { page-break-inside: avoid; }
+    a[href]::after { content: " (" attr(href) ")"; font-size: 8pt; color: #666; word-break: break-all; }
+    .view-listing-btn::after { content: none !important; }
+    .report-header::after { display: none; }
+    .property-card:hover { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="report-container">
+
+<!-- ═══════════════════ SECTION 1: HEADER ═══════════════════ -->
+<header class="report-header">
+  <div style="position: relative; z-index: 1;">
+    <h1>HomeTown Market Analysis Report</h1>
+    <div class="subtitle">North Richland Hills, TX 76180</div>
+    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem;">
+      <span class="badge badge-gold">12 Listings Analyzed</span>
+      <span class="badge" style="background: rgba(255,255,255,0.15); color: #fff;">February 26, 2026</span>
+      <span class="badge" style="background: rgba(255,255,255,0.15); color: #fff;">Resale MLS Only</span>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════ SECTION 2: EXECUTIVE SUMMARY ═══════════════════ -->
+<section>
+  <h2 class="section-header">Executive Summary</h2>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-value">$389K</div>
+      <div class="stat-label">NRH Median Price</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">~$195</div>
+      <div class="stat-label">Avg $/SqFt</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">+3.7%</div>
+      <div class="stat-label">YoY Appreciation</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">40 days</div>
+      <div class="stat-label">Avg DOM</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">98.7%</div>
+      <div class="stat-label">Sale-to-List</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">12</div>
+      <div class="stat-label">Active + Pending</div>
+    </div>
+  </div>
+
+  <div class="narrative">
+    <p>HomeTown is a 287-acre, award-winning New Urbanist master-planned community designed by DPZ CoDesign and developed by Arcadia Realty since 1999. With 1,200+ homes, 25 acres of parks, 8 acres of lakes and waterfalls, and direct trail connectivity to the city's 30-mile multiuse network, it is widely considered the heart of North Richland Hills. The American Planning Association designated HomeTown a "Great Neighborhood" in 2017.</p>
+
+    <p>This analysis covers <strong>12 current listings</strong> (9 active, 3 pending) ranging from <strong>$419,990 to $689,900</strong>. The price spread reflects a diverse inventory: from entry-level Beazer townhomes at the low end to new-construction Peyton Thomas single-family homes and premium David Weekley waterfront cottages at the top. The median asking price across these 12 listings is <strong>$557,500</strong> — significantly above the NRH citywide median of $389K, reflecting HomeTown's premium positioning.</p>
+
+    <p>Market health indicators are balanced. The 98.7% sale-to-list ratio signals buyers are achieving modest negotiation room. Three pending listings (at 25, 30, and 39 DOM respectively) confirm active absorption, while two stale listings at 245 and 260 DOM suggest specific overpricing rather than systemic weakness. Builders Beazer, David Weekley, First Texas Homes, and Peyton Thomas all remain active, signaling developer confidence in continued demand.</p>
+  </div>
+
+  <!-- Price Distribution Mini-Chart -->
+  <div class="price-chart">
+    <div style="font-size: 0.85rem; font-weight: 600; color: var(--navy); margin-bottom: 0.75rem;">Price Distribution — All 12 Listings</div>
+    <div class="price-bar-container">
+      <div class="price-bar-wrapper">
+        <div class="price-bar-value">$420K</div>
+        <div class="price-bar" style="height: 15%; background: var(--orange);" title="6105 Parker Blvd - $419,990 (Pending)"></div>
+        <div class="price-bar-label">Parker</div>
+      </div>
+      <div class="price-bar-wrapper">
+        <div class="price-bar-value">$425K</div>
+        <div class="price-bar" style="height: 18%; background: var(--navy);" title="8760 Madrid St - $425,000"></div>
+        <div class="price-bar-label">Madrid</div>
+      </div>
+      <div class="price-bar-wrapper">
+        <div class="price-bar-value">$510K</div>
+        <div class="price-bar" style="height: 38%; background: var(--navy);" title="6124 Mayfair Mews - $510,000"></div>
+        <div class="price-bar-label">Mayfair</div>
+      </div>
+      <div class="price-bar-wrapper">
+        <div class="price-bar-value">$520K</div>
+        <div class="price-bar" style="height: 40%; background: var(--navy);" title="8841 Redding St - $519,900"></div>
+        <div class="price-bar-label">Redding 41</div>
+      </div>
+      <div class="price-bar-wrapper">
+        <div class="price-bar-value">$525K</div>
+        <div class="price-bar" style="height: 42%; background: var(--orange);" title="6221 Winter Park Dr - $525,000 (Pending)"></div>
+        <div class="price-bar-label">Winter</div>
+      </div>
+      <div class="price-bar-wrapper">
+        <div class="price-bar-value">$570K</div>
+        <div class="price-bar" style="height: 55%; background: var(--navy);" title="8621 Beetle Nut Ln - $570,000"></div>
+        <div class="price-bar-label">Beetle</div>
+      </div>
+      <div class="price-bar-wrapper">
+        <div class="price-bar-value">$595K</div>
+        <div class="price-bar" style="height: 63%; background: var(--gold);" title="8748 Morris Mews - $595,000 (Top 3)"></div>
+        <div class="price-bar-label">Morris</div>
+      </div>
+      <div class="price-bar-wrapper">
+        <div class="price-bar-value">$649K</div>
+        <div class="price-bar" style="height: 78%; background: var(--navy);" title="8849 Redding St - $649,000"></div>
+        <div class="price-bar-label">Redding 49</div>
+      </div>
+      <div class="price-bar-wrapper">
+        <div class="price-bar-value">$655K</div>
+        <div class="price-bar" style="height: 80%; background: var(--navy);" title="6137 Marquita Mews - $655,000"></div>
+        <div class="price-bar-label">Marquita</div>
+      </div>
+      <div class="price-bar-wrapper">
+        <div class="price-bar-value">$665K</div>
+        <div class="price-bar" style="height: 83%; background: var(--navy);" title="8001 Bridge St - $665,000"></div>
+        <div class="price-bar-label">Bridge</div>
+      </div>
+      <div class="price-bar-wrapper">
+        <div class="price-bar-value">$675K</div>
+        <div class="price-bar" style="height: 86%; background: var(--navy);" title="6432 Brynwyck Ln - $675,000"></div>
+        <div class="price-bar-label">Brynwyck</div>
+      </div>
+      <div class="price-bar-wrapper">
+        <div class="price-bar-value">$690K</div>
+        <div class="price-bar" style="height: 100%; background: var(--orange);" title="6012 Maybrook Dr - $689,900 (Pending)"></div>
+        <div class="price-bar-label">Maybrook</div>
+      </div>
+    </div>
+    <div style="display: flex; gap: 1.5rem; margin-top: 0.75rem; font-size: 0.7rem; color: var(--gray-500);">
+      <span><span style="display:inline-block;width:10px;height:10px;background:var(--navy);border-radius:2px;margin-right:4px;vertical-align:middle;"></span>Active</span>
+      <span><span style="display:inline-block;width:10px;height:10px;background:var(--orange);border-radius:2px;margin-right:4px;vertical-align:middle;"></span>Pending</span>
+      <span><span style="display:inline-block;width:10px;height:10px;background:var(--gold);border-radius:2px;margin-right:4px;vertical-align:middle;"></span>Top 3 Pick</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION 3: TOP 3 BEST PICKS ═══════════════════ -->
+<section>
+  <h2 class="section-header">Top 3 Best Picks</h2>
+
+  <!-- #1 — 6124 Mayfair Mews -->
+  <div class="property-card top-pick">
+    <div class="top-pick-banner">★ #1 Best Pick</div>
+    <div class="card-header">
+      <div>
+        <div class="address"><a href="https://www.redfin.com/TX/North-Richland-Hills/6124-Mayfair-Mews-76180/home/176634074" target="_blank">6124 Mayfair Mews</a></div>
+        <span class="badge badge-active" style="margin-top: 4px;">Active</span>
+      </div>
+      <div class="price">$510,000</div>
+    </div>
+
+    <div class="img-placeholder">
+      <div class="placeholder-icon">&#127968;</div>
+      <div class="placeholder-text">6124 Mayfair Mews — David Weekley Garden Home</div>
+      <a href="https://www.redfin.com/TX/North-Richland-Hills/6124-Mayfair-Mews-76180/home/176634074" target="_blank" class="view-listing-btn">View on Redfin</a>
+    </div>
+
+    <div class="prop-stats">
+      <span class="prop-stat"><strong>3</strong> Beds</span>
+      <span class="prop-stat"><strong>2.5</strong> Baths</span>
+      <span class="prop-stat"><strong>2,109</strong> SqFt</span>
+      <span class="prop-stat"><strong>$242</strong>/SqFt</span>
+      <span class="prop-stat"><strong>5,271</strong> SqFt Lot</span>
+      <span class="prop-stat">Built <strong>2022</strong></span>
+      <span class="prop-stat"><strong>50</strong> DOM</span>
+    </div>
+
+    <div class="score-breakdown">
+      <div class="score-category">
+        <span class="cat-label">Value (30%)</span>
+        <div class="score-bar-bg"><div class="score-bar-fill" style="width: 73%; background: var(--gold);"></div></div>
+        <span class="cat-score">73</span>
+      </div>
+      <div class="score-category">
+        <span class="cat-label">Condition (25%)</span>
+        <div class="score-bar-bg"><div class="score-bar-fill" style="width: 80%; background: var(--green);"></div></div>
+        <span class="cat-score">80</span>
+      </div>
+      <div class="score-category">
+        <span class="cat-label">Location (15%)</span>
+        <div class="score-bar-bg"><div class="score-bar-fill" style="width: 82%; background: var(--green);"></div></div>
+        <span class="cat-score">82</span>
+      </div>
+      <div class="score-category">
+        <span class="cat-label">Lot (15%)</span>
+        <div class="score-bar-bg"><div class="score-bar-fill" style="width: 62%; background: var(--gold);"></div></div>
+        <span class="cat-score">62</span>
+      </div>
+      <div class="score-category">
+        <span class="cat-label">Market (15%)</span>
+        <div class="score-bar-bg"><div class="score-bar-fill" style="width: 55%; background: var(--orange);"></div></div>
+        <span class="cat-score">55</span>
+      </div>
+    </div>
+
+    <div class="composite-score gold-score">Overall Score: 71.75 / 100</div>
+
+    <div class="analysis-text">
+      The best all-around pick balancing quality, location, and price. This 2022 David Weekley Garden home on a Mews street delivers a gourmet kitchen with quartz counters, gas cooktop, and glass-front cabinetry — finishes typically found in $650K+ homes — at just $510K. The dedicated WFH office, spa-like primary suite, and upstairs laundry add practical value. The 5,271 sqft lot provides real yard space unlike townhomes, and the Mews street location means lower traffic and a neighborly feel.
+    </div>
+
+    <div class="buyer-profile">
+      <strong>Best suited for:</strong> Move-up buyers or remote workers wanting a modern, well-appointed home with dedicated office space in a walkable neighborhood at a competitive price point.
+    </div>
+  </div>
+
+  <!-- #2 — 8748 Morris Mews -->
+  <div class="property-card top-pick">
+    <div class="top-pick-banner">★ #2 Best Pick</div>
+    <div class="card-header">
+      <div>
+        <div class="address"><a href="https://www.har.com/homedetail/8748-morris-mews-north-richland-hills-tx-76180/14611005" target="_blank">8748 Morris Mews</a></div>
+        <span class="badge badge-active" style="margin-top: 4px;">Active</span>
+      </div>
+      <div class="price">$595,000</div>
+    </div>
+
+    <div class="img-placeholder">
+      <div class="placeholder-icon">&#127968;</div>
+      <div class="placeholder-text">8748 Morris Mews — 5BR Canal District Home</div>
+      <a href="https://www.har.com/homedetail/8748-morris-mews-north-richland-hills-tx-76180/14611005" target="_blank" class="view-listing-btn">View on HAR.com</a>
+    </div>
+
+    <div class="prop-stats">
+      <span class="prop-stat"><strong>5</strong> Beds</span>
+      <span class="prop-stat"><strong>3.5</strong> Baths</span>
+      <span class="prop-stat"><strong>2,866</strong> SqFt</span>
+      <span class="prop-stat"><strong>$208</strong>/SqFt</span>
+      <span class="prop-stat"><strong>~4,500</strong> SqFt Lot</span>
+      <span class="prop-stat">Built <strong>2022</strong></span>
+      <span class="prop-stat"><strong>40</strong> DOM</span>
+    </div>
+
+    <div class="score-breakdown">
+      <div class="score-category">
+        <span class="cat-label">Value (30%)</span>
+        <div class="score-bar-bg"><div class="score-bar-fill" style="width: 82%; background: var(--green);"></div></div>
+        <span class="cat-score">82</span>
+      </div>
+      <div class="score-category">
+        <span class="cat-label">Condition (25%)</span>
+        <div class="score-bar-bg"><div class="score-bar-fill" style="width: 75%; background: var(--gold);"></div></div>
+        <span class="cat-score">75</span>
+      </div>
+      <div class="score-category">
+        <span class="cat-label">Location (15%)</span>
+        <div class="score-bar-bg"><div class="score-bar-fill" style="width: 80%; background: var(--green);"></div></div>
+        <span class="cat-score">80</span>
+      </div>
+      <div class="score-category">
+        <span class="cat-label">Lot (15%)</span>
+        <div class="score-bar-bg"><div class="score-bar-fill" style="width: 45%; background: var(--orange);"></div></div>
+        <span class="cat-score">45</span>
+      </div>
+      <div class="score-category">
+        <span class="cat-label">Market (15%)</span>
+        <div class="score-bar-bg"><div class="score-bar-fill" style="width: 55%; background: var(--orange);"></div></div>
+        <span class="cat-score">55</span>
+      </div>
+    </div>
+
+    <div class="composite-score gold-score">Overall Score: 70.35 / 100</div>
+
+    <div class="analysis-text">
+      The undisputed value champion: 5 bedrooms and 2,866 sqft at just $208/sqft is the best dollar-per-square-foot ratio for any David Weekley home in HomeTown. Located on Morris Mews in the Canal District, it combines the desirable Mews street premium with canal-adjacent green space. The only 5-bedroom listing means zero direct competition for families needing extra rooms. At $595K, it costs less than most 4-bedroom alternatives while delivering more space.
+    </div>
+
+    <div class="buyer-profile">
+      <strong>Best suited for:</strong> Growing families, multi-generational households, or work-from-home professionals who need maximum bedrooms and living space at the lowest cost per square foot.
+    </div>
+  </div>
+
+  <!-- #3 — 8841 Redding St -->
+  <div class="property-card top-pick">
+    <div class="top-pick-banner">★ #3 Best Pick</div>
+    <div class="card-header">
+      <div>
+        <div class="address"><a href="https://www.har.com/homedetail/8841-redding-st-north-richland-hills-tx-76180/15675279" target="_blank">8841 Redding St</a></div>
+        <span class="badge badge-active" style="margin-top: 4px;">Active</span>
+      </div>
+      <div class="price">$519,900</div>
+    </div>
+
+    <div class="img-placeholder">
+      <div class="placeholder-icon">&#127968;</div>
+      <div class="placeholder-text">8841 Redding St — New Construction, Canal District Ph 6</div>
+      <a href="https://www.har.com/homedetail/8841-redding-st-north-richland-hills-tx-76180/15675279" target="_blank" class="view-listing-btn">View on HAR.com</a>
+    </div>
+
+    <div class="prop-stats">
+      <span class="prop-stat"><strong>3</strong> Beds</span>
+      <span class="prop-stat"><strong>2.5</strong> Baths</span>
+      <span class="prop-stat"><strong>2,054</strong> SqFt</span>
+      <span class="prop-stat"><strong>$253</strong>/SqFt</span>
+      <span class="prop-stat"><strong>3,136</strong> SqFt Lot</span>
+      <span class="prop-stat">Built <strong>2025</strong></span>
+      <span class="prop-stat"><strong>28</strong> DOM</span>
+    </div>
+
+    <div class="score-breakdown">
+      <div class="score-category">
+        <span class="cat-label">Value (30%)</span>
+        <div class="score-bar-bg"><div class="score-bar-fill" style="width: 60%; background: var(--gold);"></div></div>
+        <span class="cat-score">60</span>
+      </div>
+      <div class="score-category">
+        <span class="cat-label">Condition (25%)</span>
+        <div class="score-bar-bg"><div class="score-bar-fill" style="width: 90%; background: var(--green);"></div></div>
+        <span class="cat-score">90</span>
+      </div>
+      <div class="score-category">
+        <span class="cat-label">Location (15%)</span>
+        <div class="score-bar-bg"><div class="score-bar-fill" style="width: 80%; background: var(--green);"></div></div>
+        <span class="cat-score">80</span>
+      </div>
+      <div class="score-category">
+        <span class="cat-label">Lot (15%)</span>
+        <div class="score-bar-bg"><div class="score-bar-fill" style="width: 30%; background: var(--red);"></div></div>
+        <span class="cat-score">30</span>
+      </div>
+      <div class="score-category">
+        <span class="cat-label">Market (15%)</span>
+        <div class="score-bar-bg"><div class="score-bar-fill" style="width: 65%; background: var(--gold);"></div></div>
+        <span class="cat-score">65</span>
+      </div>
+    </div>
+
+    <div class="composite-score gold-score">Overall Score: 66.75 / 100</div>
+
+    <div class="analysis-text">
+      The newest construction in the dataset — a brand-new First Texas Homes build in Canal District Phase 6 with full builder warranty. The park-facing orientation and main-floor primary suite with spa bath deliver a modern lifestyle layout. Canal District location means proximity to HomeTown's signature waterways and green spaces. At $520K, it provides new-construction peace of mind without the $650K+ premium of the top-tier David Weekley homes.
+    </div>
+
+    <div class="buyer-profile">
+      <strong>Best suited for:</strong> First-time buyers or downsizers wanting brand-new construction with modern amenities, low maintenance, and a park-facing lifestyle at a moderate price point.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION 4: RANKED LIST (1–12) ═══════════════════ -->
+<section>
+  <h2 class="section-header">All 12 Listings — Ranked by Score</h2>
+
+  <!-- Rank 1: 6124 Mayfair Mews (already detailed above, compact version here) -->
+  <div class="property-card" style="border-left: 4px solid var(--gold);">
+    <div class="card-header">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <span class="rank-circle rank-1">1</span>
+        <div>
+          <div class="address"><a href="https://www.redfin.com/TX/North-Richland-Hills/6124-Mayfair-Mews-76180/home/176634074" target="_blank">6124 Mayfair Mews</a></div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div class="price">$510,000</div>
+        <span class="badge badge-active">Active</span>
+      </div>
+    </div>
+    <div class="prop-stats">
+      <span class="prop-stat"><strong>3</strong> Bd</span>
+      <span class="prop-stat"><strong>2.5</strong> Ba</span>
+      <span class="prop-stat"><strong>2,109</strong> sf</span>
+      <span class="prop-stat"><strong>$242</strong>/sf</span>
+      <span class="prop-stat">Lot <strong>5,271</strong> sf</span>
+      <span class="prop-stat"><strong>2022</strong></span>
+      <span class="prop-stat"><strong>50</strong> DOM</span>
+    </div>
+    <div class="score-breakdown">
+      <div class="score-category"><span class="cat-label">Val</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:73%;background:var(--gold);"></div></div><span class="cat-score">73</span></div>
+      <div class="score-category"><span class="cat-label">Cond</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:80%;background:var(--green);"></div></div><span class="cat-score">80</span></div>
+      <div class="score-category"><span class="cat-label">Loc</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:82%;background:var(--green);"></div></div><span class="cat-score">82</span></div>
+      <div class="score-category"><span class="cat-label">Lot</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:62%;background:var(--gold);"></div></div><span class="cat-score">62</span></div>
+      <div class="score-category"><span class="cat-label">Mkt</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:55%;background:var(--orange);"></div></div><span class="cat-score">55</span></div>
+    </div>
+    <div class="composite-score gold-score" style="font-size:0.9rem;">Score: 71.75</div>
+    <div class="analysis-text">David Weekley Garden home with gourmet kitchen (quartz, gas cooktop, glass-front cabinetry), dedicated WFH office, spa-like primary suite. Mews street location in the Garden section. Best-balanced option across all five scoring categories.</div>
+  </div>
+
+  <!-- Rank 2: 8748 Morris Mews -->
+  <div class="property-card" style="border-left: 4px solid #c0c0c0;">
+    <div class="card-header">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <span class="rank-circle rank-2">2</span>
+        <div>
+          <div class="address"><a href="https://www.har.com/homedetail/8748-morris-mews-north-richland-hills-tx-76180/14611005" target="_blank">8748 Morris Mews</a></div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div class="price">$595,000</div>
+        <span class="badge badge-active">Active</span>
+      </div>
+    </div>
+    <div class="prop-stats">
+      <span class="prop-stat"><strong>5</strong> Bd</span>
+      <span class="prop-stat"><strong>3.5</strong> Ba</span>
+      <span class="prop-stat"><strong>2,866</strong> sf</span>
+      <span class="prop-stat"><strong>$208</strong>/sf</span>
+      <span class="prop-stat">Lot <strong>~4,500</strong> sf</span>
+      <span class="prop-stat"><strong>2022</strong></span>
+      <span class="prop-stat"><strong>40</strong> DOM</span>
+    </div>
+    <div class="score-breakdown">
+      <div class="score-category"><span class="cat-label">Val</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:82%;background:var(--green);"></div></div><span class="cat-score">82</span></div>
+      <div class="score-category"><span class="cat-label">Cond</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:75%;background:var(--gold);"></div></div><span class="cat-score">75</span></div>
+      <div class="score-category"><span class="cat-label">Loc</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:80%;background:var(--green);"></div></div><span class="cat-score">80</span></div>
+      <div class="score-category"><span class="cat-label">Lot</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:45%;background:var(--orange);"></div></div><span class="cat-score">45</span></div>
+      <div class="score-category"><span class="cat-label">Mkt</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:55%;background:var(--orange);"></div></div><span class="cat-score">55</span></div>
+    </div>
+    <div class="composite-score gold-score" style="font-size:0.9rem;">Score: 70.35</div>
+    <div class="analysis-text">Only 5-bedroom option at just $208/sqft — the best raw value score in the dataset. David Weekley on Morris Mews in the Canal District. Ideal for multi-generational households or families needing extra bedrooms. Undercuts most 4-bed homes while delivering more space.</div>
+  </div>
+
+  <!-- Rank 3: 8841 Redding St -->
+  <div class="property-card" style="border-left: 4px solid #cd7f32;">
+    <div class="card-header">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <span class="rank-circle rank-3">3</span>
+        <div>
+          <div class="address"><a href="https://www.har.com/homedetail/8841-redding-st-north-richland-hills-tx-76180/15675279" target="_blank">8841 Redding St</a></div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div class="price">$519,900</div>
+        <span class="badge badge-active">Active</span>
+      </div>
+    </div>
+    <div class="prop-stats">
+      <span class="prop-stat"><strong>3</strong> Bd</span>
+      <span class="prop-stat"><strong>2.5</strong> Ba</span>
+      <span class="prop-stat"><strong>2,054</strong> sf</span>
+      <span class="prop-stat"><strong>$253</strong>/sf</span>
+      <span class="prop-stat">Lot <strong>3,136</strong> sf</span>
+      <span class="prop-stat"><strong>2025</strong></span>
+      <span class="prop-stat"><strong>28</strong> DOM</span>
+    </div>
+    <div class="score-breakdown">
+      <div class="score-category"><span class="cat-label">Val</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:60%;background:var(--gold);"></div></div><span class="cat-score">60</span></div>
+      <div class="score-category"><span class="cat-label">Cond</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:90%;background:var(--green);"></div></div><span class="cat-score">90</span></div>
+      <div class="score-category"><span class="cat-label">Loc</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:80%;background:var(--green);"></div></div><span class="cat-score">80</span></div>
+      <div class="score-category"><span class="cat-label">Lot</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:30%;background:var(--red);"></div></div><span class="cat-score">30</span></div>
+      <div class="score-category"><span class="cat-label">Mkt</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:65%;background:var(--gold);"></div></div><span class="cat-score">65</span></div>
+    </div>
+    <div class="composite-score gold-score" style="font-size:0.9rem;">Score: 66.75</div>
+    <div class="analysis-text">Brand-new First Texas Homes in Canal District Phase 6. Park-facing with main-floor primary suite and spa bath. Full builder warranty. Modern lifestyle layout at $520K provides new-construction peace of mind below the $650K+ Weekley premium.</div>
+  </div>
+
+  <!-- Rank 4: 6012 Maybrook Dr -->
+  <div class="property-card">
+    <div class="card-header">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <span class="rank-circle rank-other">4</span>
+        <div>
+          <div class="address"><a href="https://www.zillow.com/homedetails/6012-Maybrook-Dr-North-Richland-Hills-TX-76180/245151493_zpid/" target="_blank">6012 Maybrook Dr</a></div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div class="price">$689,900</div>
+        <span class="badge badge-pending">Pending</span>
+      </div>
+    </div>
+    <div class="prop-stats">
+      <span class="prop-stat"><strong>4</strong> Bd</span>
+      <span class="prop-stat"><strong>3</strong> Ba</span>
+      <span class="prop-stat"><strong>2,974</strong> sf</span>
+      <span class="prop-stat"><strong>$232</strong>/sf</span>
+      <span class="prop-stat">Lot <strong>4,922</strong> sf</span>
+      <span class="prop-stat"><strong>2024</strong></span>
+      <span class="prop-stat"><strong>39</strong> DOM</span>
+    </div>
+    <div class="score-breakdown">
+      <div class="score-category"><span class="cat-label">Val</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:58%;background:var(--orange);"></div></div><span class="cat-score">58</span></div>
+      <div class="score-category"><span class="cat-label">Cond</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:90%;background:var(--green);"></div></div><span class="cat-score">90</span></div>
+      <div class="score-category"><span class="cat-label">Loc</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:60%;background:var(--gold);"></div></div><span class="cat-score">60</span></div>
+      <div class="score-category"><span class="cat-label">Lot</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:50%;background:var(--orange);"></div></div><span class="cat-score">50</span></div>
+      <div class="score-category"><span class="cat-label">Mkt</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:68%;background:var(--gold);"></div></div><span class="cat-score">68</span></div>
+    </div>
+    <div class="composite-score" style="font-size:0.9rem;">Score: 66.60</div>
+    <div class="analysis-text">Highest-priced listing at $690K but delivers new construction from Peyton Thomas in the boutique Villas at Home Town (only 37 lots). Pending at 39 DOM demonstrates market acceptance. Best for buyers wanting brand-new single-family without the townhome format.</div>
+  </div>
+
+  <!-- Rank 5: 6221 Winter Park Dr -->
+  <div class="property-card">
+    <div class="card-header">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <span class="rank-circle rank-other">5</span>
+        <div>
+          <div class="address"><a href="https://www.zillow.com/homedetails/6221-Winter-Park-Dr-North-Richland-Hills-TX-76180/79918513_zpid/" target="_blank">6221 Winter Park Dr</a></div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div class="price">$525,000</div>
+        <span class="badge badge-pending">Pending</span>
+      </div>
+    </div>
+    <div class="prop-stats">
+      <span class="prop-stat"><strong>3</strong> Bd</span>
+      <span class="prop-stat"><strong>2</strong> Ba</span>
+      <span class="prop-stat"><strong>2,019</strong> sf</span>
+      <span class="prop-stat"><strong>$260</strong>/sf</span>
+      <span class="prop-stat">Lot <strong>7,524</strong> sf</span>
+      <span class="prop-stat"><strong>2007</strong></span>
+      <span class="prop-stat"><strong>25</strong> DOM</span>
+    </div>
+    <div class="score-breakdown">
+      <div class="score-category"><span class="cat-label">Val</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:55%;background:var(--orange);"></div></div><span class="cat-score">55</span></div>
+      <div class="score-category"><span class="cat-label">Cond</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:58%;background:var(--orange);"></div></div><span class="cat-score">58</span></div>
+      <div class="score-category"><span class="cat-label">Loc</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:70%;background:var(--gold);"></div></div><span class="cat-score">70</span></div>
+      <div class="score-category"><span class="cat-label">Lot</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:95%;background:var(--green);"></div></div><span class="cat-score">95</span></div>
+      <div class="score-category"><span class="cat-label">Mkt</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:72%;background:var(--gold);"></div></div><span class="cat-score">72</span></div>
+    </div>
+    <div class="composite-score" style="font-size:0.9rem;">Score: 66.55</div>
+    <div class="analysis-text">Largest lot in the dataset (7,524 sqft) in the original Cottage section. Pending at 25 DOM confirms demand. The $260/sqft premium reflects lot scarcity. Best for buyers prioritizing outdoor space and yard in a walkable community. Mature landscaping and established character.</div>
+  </div>
+
+  <!-- Rank 6: 8001 Bridge St -->
+  <div class="property-card">
+    <div class="card-header">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <span class="rank-circle rank-other">6</span>
+        <div>
+          <div class="address"><a href="https://www.coldwellbanker.com/tx/north-richland-hills/8001-bridge-st/lid-P00800000GtxBr7CC328WsIQcC74tPSsYHn30X4X" target="_blank">8001 Bridge St</a></div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div class="price">$665,000</div>
+        <span class="badge badge-active">Active</span>
+      </div>
+    </div>
+    <div class="prop-stats">
+      <span class="prop-stat"><strong>4</strong> Bd</span>
+      <span class="prop-stat"><strong>4</strong> Ba</span>
+      <span class="prop-stat"><strong>3,004</strong> sf</span>
+      <span class="prop-stat"><strong>$221</strong>/sf</span>
+      <span class="prop-stat">Lot <strong>6,271</strong> sf</span>
+      <span class="prop-stat"><strong>2008</strong></span>
+      <span class="prop-stat"><strong>245</strong> DOM</span>
+    </div>
+    <div class="score-breakdown">
+      <div class="score-category"><span class="cat-label">Val</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:72%;background:var(--gold);"></div></div><span class="cat-score">72</span></div>
+      <div class="score-category"><span class="cat-label">Cond</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:72%;background:var(--gold);"></div></div><span class="cat-score">72</span></div>
+      <div class="score-category"><span class="cat-label">Loc</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:65%;background:var(--gold);"></div></div><span class="cat-score">65</span></div>
+      <div class="score-category"><span class="cat-label">Lot</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:85%;background:var(--green);"></div></div><span class="cat-score">85</span></div>
+      <div class="score-category"><span class="cat-label">Mkt</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:20%;background:var(--red);"></div></div><span class="cat-score">20</span></div>
+    </div>
+    <div class="composite-score" style="font-size:0.9rem;">Score: 65.10</div>
+    <div class="analysis-text">Most square footage (3,004) at a reasonable $221/sqft with pool, updated systems, and oversized corner lot. The 245 DOM is a major red flag — likely overpriced by $50-75K. Significant negotiation opportunity for a patient buyer. All major systems recently replaced.</div>
+  </div>
+
+  <!-- Rank 7: 6137 Marquita Mews -->
+  <div class="property-card">
+    <div class="card-header">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <span class="rank-circle rank-other">7</span>
+        <div>
+          <div class="address"><a href="https://www.redfin.com/TX/North-Richland-Hills/6129-Marquita-Mews-76180/home/167713653" target="_blank">6137 Marquita Mews</a></div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div class="price">$655,000</div>
+        <span class="badge badge-active">Active</span>
+      </div>
+    </div>
+    <div class="prop-stats">
+      <span class="prop-stat"><strong>4</strong> Bd</span>
+      <span class="prop-stat"><strong>4</strong> Ba</span>
+      <span class="prop-stat"><strong>2,710</strong> sf</span>
+      <span class="prop-stat"><strong>$242</strong>/sf</span>
+      <span class="prop-stat">Lot <strong>5,053</strong> sf</span>
+      <span class="prop-stat"><strong>2022</strong></span>
+      <span class="prop-stat"><strong>35</strong> DOM</span>
+    </div>
+    <div class="score-breakdown">
+      <div class="score-category"><span class="cat-label">Val</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:55%;background:var(--orange);"></div></div><span class="cat-score">55</span></div>
+      <div class="score-category"><span class="cat-label">Cond</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:78%;background:var(--green);"></div></div><span class="cat-score">78</span></div>
+      <div class="score-category"><span class="cat-label">Loc</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:85%;background:var(--green);"></div></div><span class="cat-score">85</span></div>
+      <div class="score-category"><span class="cat-label">Lot</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:55%;background:var(--orange);"></div></div><span class="cat-score">55</span></div>
+      <div class="score-category"><span class="cat-label">Mkt</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:50%;background:var(--orange);"></div></div><span class="cat-score">50</span></div>
+    </div>
+    <div class="composite-score" style="font-size:0.9rem;">Score: 64.50</div>
+    <div class="analysis-text">Premium waterfront on Marquita Mews — best address for canal views. David Weekley 4/4 design. However, $242/sqft with higher HOA ($1,764/yr) makes total cost of ownership the highest. Competes with the larger 6012 Maybrook at $690K. Best for buyers who prioritize water views.</div>
+  </div>
+
+  <!-- Rank 8: 6105 Parker Blvd -->
+  <div class="property-card">
+    <div class="card-header">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <span class="rank-circle rank-other">8</span>
+        <div>
+          <div class="address"><a href="https://www.beazer.com/dallas-tx/hometown" target="_blank">6105 Parker Blvd</a></div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div class="price">$419,990</div>
+        <span class="badge badge-pending">Pending</span>
+      </div>
+    </div>
+    <div class="prop-stats">
+      <span class="prop-stat"><strong>2</strong> Bd</span>
+      <span class="prop-stat"><strong>2.5</strong> Ba</span>
+      <span class="prop-stat"><strong>1,882</strong> sf</span>
+      <span class="prop-stat"><strong>$223</strong>/sf</span>
+      <span class="prop-stat">Lot <strong>2,178</strong> sf</span>
+      <span class="prop-stat"><strong>2025</strong></span>
+      <span class="prop-stat"><strong>30</strong> DOM</span>
+    </div>
+    <div class="score-breakdown">
+      <div class="score-category"><span class="cat-label">Val</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:65%;background:var(--gold);"></div></div><span class="cat-score">65</span></div>
+      <div class="score-category"><span class="cat-label">Cond</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:85%;background:var(--green);"></div></div><span class="cat-score">85</span></div>
+      <div class="score-category"><span class="cat-label">Loc</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:62%;background:var(--gold);"></div></div><span class="cat-score">62</span></div>
+      <div class="score-category"><span class="cat-label">Lot</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:20%;background:var(--red);"></div></div><span class="cat-score">20</span></div>
+      <div class="score-category"><span class="cat-label">Mkt</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:72%;background:var(--gold);"></div></div><span class="cat-score">72</span></div>
+    </div>
+    <div class="composite-score" style="font-size:0.9rem;">Score: 63.85</div>
+    <div class="analysis-text">Lowest price in the dataset ($420K) as brand-new Beazer construction. Only 2 bedrooms limits resale appeal and buyer pool. Pending status validates price point. Best for singles, couples, or downsizers wanting new construction at HomeTown's floor price. Higher townhome HOA (~$3,096/yr).</div>
+  </div>
+
+  <!-- Rank 9: 8760 Madrid St -->
+  <div class="property-card">
+    <div class="card-header">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <span class="rank-circle rank-other">9</span>
+        <div>
+          <div class="address"><a href="https://www.har.com/homedetail/8760-madrid-st-north-richland-hills-tx-76180/13442910" target="_blank">8760 Madrid St</a></div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div class="price">$425,000</div>
+        <span class="badge badge-active">Active</span>
+      </div>
+    </div>
+    <div class="prop-stats">
+      <span class="prop-stat"><strong>3</strong> Bd</span>
+      <span class="prop-stat"><strong>2.5</strong> Ba</span>
+      <span class="prop-stat"><strong>2,139</strong> sf</span>
+      <span class="prop-stat"><strong>$199</strong>/sf</span>
+      <span class="prop-stat">Lot <strong>2,178</strong> sf</span>
+      <span class="prop-stat"><strong>2023</strong></span>
+      <span class="prop-stat"><strong>45</strong> DOM</span>
+    </div>
+    <div class="score-breakdown">
+      <div class="score-category"><span class="cat-label">Val</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:82%;background:var(--green);"></div></div><span class="cat-score">82</span></div>
+      <div class="score-category"><span class="cat-label">Cond</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:72%;background:var(--gold);"></div></div><span class="cat-score">72</span></div>
+      <div class="score-category"><span class="cat-label">Loc</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:65%;background:var(--gold);"></div></div><span class="cat-score">65</span></div>
+      <div class="score-category"><span class="cat-label">Lot</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:20%;background:var(--red);"></div></div><span class="cat-score">20</span></div>
+      <div class="score-category"><span class="cat-label">Mkt</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:52%;background:var(--orange);"></div></div><span class="cat-score">52</span></div>
+    </div>
+    <div class="composite-score" style="font-size:0.9rem;">Score: 63.15</div>
+    <div class="analysis-text">Excellent value at $199/sqft for a 2023 Beazer townhome with gas cooktop, dedicated office, and bonus room. Best price-to-newness ratio. Small townhome lot is the main drawback. Higher townhome HOA (~$3,096/yr). Strong option for budget-conscious buyers wanting newer construction.</div>
+  </div>
+
+  <!-- Rank 10: 8621 Beetle Nut Ln -->
+  <div class="property-card">
+    <div class="card-header">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <span class="rank-circle rank-other">10</span>
+        <div>
+          <div class="address"><a href="https://www.redfin.com/TX/North-Richland-Hills/8621-Beetle-Nut-Ln-76180/home/31004721" target="_blank">8621 Beetle Nut Ln</a></div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div class="price">$570,000</div>
+        <span class="badge badge-active">Active</span>
+      </div>
+    </div>
+    <div class="prop-stats">
+      <span class="prop-stat"><strong>4</strong> Bd</span>
+      <span class="prop-stat"><strong>3</strong> Ba</span>
+      <span class="prop-stat"><strong>2,660</strong> sf</span>
+      <span class="prop-stat"><strong>$214</strong>/sf</span>
+      <span class="prop-stat">Lot <strong>6,795</strong> sf</span>
+      <span class="prop-stat"><strong>2004</strong></span>
+      <span class="prop-stat"><strong>119</strong> DOM</span>
+    </div>
+    <div class="score-breakdown">
+      <div class="score-category"><span class="cat-label">Val</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:78%;background:var(--green);"></div></div><span class="cat-score">78</span></div>
+      <div class="score-category"><span class="cat-label">Cond</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:48%;background:var(--orange);"></div></div><span class="cat-score">48</span></div>
+      <div class="score-category"><span class="cat-label">Loc</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:60%;background:var(--gold);"></div></div><span class="cat-score">60</span></div>
+      <div class="score-category"><span class="cat-label">Lot</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:88%;background:var(--green);"></div></div><span class="cat-score">88</span></div>
+      <div class="score-category"><span class="cat-label">Mkt</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:35%;background:var(--red);"></div></div><span class="cat-score">35</span></div>
+    </div>
+    <div class="composite-score" style="font-size:0.9rem;">Score: 62.85</div>
+    <div class="analysis-text">Best price-per-square-foot at $214/sqft with the largest lot (6,795 sqft). Oldest home (2004) with no notable upgrades. 119 DOM and $15K price cut signal softening. Negotiation opportunity exists but condition concerns remain. Craftsman style with full security suite.</div>
+  </div>
+
+  <!-- Rank 11: 8849 Redding St -->
+  <div class="property-card">
+    <div class="card-header">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <span class="rank-circle rank-other">11</span>
+        <div>
+          <div class="address"><a href="https://www.redfin.com/TX/North-Richland-Hills/8849-Redding-St-76180/home/176633997" target="_blank">8849 Redding St</a></div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div class="price">$649,000</div>
+        <span class="badge badge-active">Active</span>
+      </div>
+    </div>
+    <div class="prop-stats">
+      <span class="prop-stat"><strong>3</strong> Bd</span>
+      <span class="prop-stat"><strong>3</strong> Ba</span>
+      <span class="prop-stat"><strong>2,556</strong> sf</span>
+      <span class="prop-stat"><strong>$254</strong>/sf</span>
+      <span class="prop-stat">Lot <strong>5,706</strong> sf</span>
+      <span class="prop-stat"><strong>2022</strong></span>
+      <span class="prop-stat"><strong>260</strong> DOM</span>
+    </div>
+    <div class="score-breakdown">
+      <div class="score-category"><span class="cat-label">Val</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:45%;background:var(--orange);"></div></div><span class="cat-score">45</span></div>
+      <div class="score-category"><span class="cat-label">Cond</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:82%;background:var(--green);"></div></div><span class="cat-score">82</span></div>
+      <div class="score-category"><span class="cat-label">Loc</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:68%;background:var(--gold);"></div></div><span class="cat-score">68</span></div>
+      <div class="score-category"><span class="cat-label">Lot</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:60%;background:var(--gold);"></div></div><span class="cat-score">60</span></div>
+      <div class="score-category"><span class="cat-label">Mkt</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:22%;background:var(--red);"></div></div><span class="cat-score">22</span></div>
+    </div>
+    <div class="composite-score" style="font-size:0.9rem;">Score: 56.50</div>
+    <div class="analysis-text">Newest resale David Weekley (2022 Huntmere) with premium finishes. But $254/sqft is the dataset's highest and 260 DOM is deeply concerning. Previously sold for $594K in 2023 — asking $649K is a 9% premium the market rejects. Strong negotiation leverage for buyers willing to wait.</div>
+  </div>
+
+  <!-- Rank 12: 6432 Brynwyck Ln -->
+  <div class="property-card">
+    <div class="card-header">
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <span class="rank-circle rank-other">12</span>
+        <div>
+          <div class="address"><a href="https://www.zillow.com/homedetails/6432-Brynwyck-Ln-North-Richland-Hills-TX-76182/119981845_zpid/" target="_blank">6432 Brynwyck Ln</a></div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div class="price">$675,000</div>
+        <span class="badge badge-active">Active</span>
+      </div>
+    </div>
+    <div class="prop-stats">
+      <span class="prop-stat"><strong>3</strong> Bd</span>
+      <span class="prop-stat"><strong>2</strong> Ba</span>
+      <span class="prop-stat"><strong>2,835</strong> sf</span>
+      <span class="prop-stat"><strong>$238</strong>/sf</span>
+      <span class="prop-stat">Lot <strong>5,392</strong> sf</span>
+      <span class="prop-stat"><strong>2013</strong></span>
+      <span class="prop-stat"><strong>60</strong> DOM</span>
+    </div>
+    <div class="score-breakdown">
+      <div class="score-category"><span class="cat-label">Val</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:52%;background:var(--orange);"></div></div><span class="cat-score">52</span></div>
+      <div class="score-category"><span class="cat-label">Cond</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:62%;background:var(--gold);"></div></div><span class="cat-score">62</span></div>
+      <div class="score-category"><span class="cat-label">Loc</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:40%;background:var(--red);"></div></div><span class="cat-score">40</span></div>
+      <div class="score-category"><span class="cat-label">Lot</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:55%;background:var(--orange);"></div></div><span class="cat-score">55</span></div>
+      <div class="score-category"><span class="cat-label">Mkt</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:42%;background:var(--orange);"></div></div><span class="cat-score">42</span></div>
+    </div>
+    <div class="composite-score" style="font-size:0.9rem;">Score: 51.65</div>
+    <div class="analysis-text">Only 3bd/2ba at $675K — weakest value proposition. Located in Brynwyck (separate from HomeTown), missing canal/park/trail amenities. FSBO limits marketing exposure. Meritage build quality is solid but 2013 vintage with no mentioned upgrades. Significant better alternatives exist at this price point.</div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION 5: COMPARISON TABLE ═══════════════════ -->
+<section>
+  <h2 class="section-header">Comparison Table</h2>
+  <div class="comparison-table-wrapper">
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Address</th>
+          <th>Price</th>
+          <th>$/SqFt</th>
+          <th>SqFt</th>
+          <th>Bd/Ba</th>
+          <th>Lot (sf)</th>
+          <th>Year</th>
+          <th>HOA/yr</th>
+          <th>DOM</th>
+          <th>Score</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="top-row">
+          <td><strong>1</strong></td>
+          <td>6124 Mayfair Mews</td>
+          <td>$510,000</td>
+          <td>$242</td>
+          <td>2,109</td>
+          <td>3/2.5</td>
+          <td>5,271</td>
+          <td>2022</td>
+          <td>$800</td>
+          <td>50</td>
+          <td><strong>71.75</strong></td>
+          <td><span class="badge badge-active" style="font-size:0.65rem;">Active</span></td>
+        </tr>
+        <tr class="top-row">
+          <td><strong>2</strong></td>
+          <td>8748 Morris Mews</td>
+          <td>$595,000</td>
+          <td>$208</td>
+          <td>2,866</td>
+          <td>5/3.5</td>
+          <td>~4,500</td>
+          <td>2022</td>
+          <td>$800</td>
+          <td>40</td>
+          <td><strong>70.35</strong></td>
+          <td><span class="badge badge-active" style="font-size:0.65rem;">Active</span></td>
+        </tr>
+        <tr class="top-row">
+          <td><strong>3</strong></td>
+          <td>8841 Redding St</td>
+          <td>$519,900</td>
+          <td>$253</td>
+          <td>2,054</td>
+          <td>3/2.5</td>
+          <td>3,136</td>
+          <td>2025</td>
+          <td>$800</td>
+          <td>28</td>
+          <td><strong>66.75</strong></td>
+          <td><span class="badge badge-active" style="font-size:0.65rem;">Active</span></td>
+        </tr>
+        <tr class="pending-row">
+          <td>4</td>
+          <td>6012 Maybrook Dr</td>
+          <td>$689,900</td>
+          <td>$232</td>
+          <td>2,974</td>
+          <td>4/3</td>
+          <td>4,922</td>
+          <td>2024</td>
+          <td>$800</td>
+          <td>39</td>
+          <td>66.60</td>
+          <td><span class="badge badge-pending" style="font-size:0.65rem;">Pending</span></td>
+        </tr>
+        <tr class="pending-row">
+          <td>5</td>
+          <td>6221 Winter Park Dr</td>
+          <td>$525,000</td>
+          <td>$260</td>
+          <td>2,019</td>
+          <td>3/2</td>
+          <td>7,524</td>
+          <td>2007</td>
+          <td>$800</td>
+          <td>25</td>
+          <td>66.55</td>
+          <td><span class="badge badge-pending" style="font-size:0.65rem;">Pending</span></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>8001 Bridge St</td>
+          <td>$665,000</td>
+          <td>$221</td>
+          <td>3,004</td>
+          <td>4/4</td>
+          <td>6,271</td>
+          <td>2008</td>
+          <td>$800</td>
+          <td>245</td>
+          <td>65.10</td>
+          <td><span class="badge badge-active" style="font-size:0.65rem;">Active</span></td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>6137 Marquita Mews</td>
+          <td>$655,000</td>
+          <td>$242</td>
+          <td>2,710</td>
+          <td>4/4</td>
+          <td>5,053</td>
+          <td>2022</td>
+          <td>$1,764</td>
+          <td>35</td>
+          <td>64.50</td>
+          <td><span class="badge badge-active" style="font-size:0.65rem;">Active</span></td>
+        </tr>
+        <tr class="pending-row">
+          <td>8</td>
+          <td>6105 Parker Blvd</td>
+          <td>$419,990</td>
+          <td>$223</td>
+          <td>1,882</td>
+          <td>2/2.5</td>
+          <td>2,178</td>
+          <td>2025</td>
+          <td>$3,096</td>
+          <td>30</td>
+          <td>63.85</td>
+          <td><span class="badge badge-pending" style="font-size:0.65rem;">Pending</span></td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td>8760 Madrid St</td>
+          <td>$425,000</td>
+          <td>$199</td>
+          <td>2,139</td>
+          <td>3/2.5</td>
+          <td>2,178</td>
+          <td>2023</td>
+          <td>$3,096</td>
+          <td>45</td>
+          <td>63.15</td>
+          <td><span class="badge badge-active" style="font-size:0.65rem;">Active</span></td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td>8621 Beetle Nut Ln</td>
+          <td>$570,000</td>
+          <td>$214</td>
+          <td>2,660</td>
+          <td>4/3</td>
+          <td>6,795</td>
+          <td>2004</td>
+          <td>$800</td>
+          <td>119</td>
+          <td>62.85</td>
+          <td><span class="badge badge-active" style="font-size:0.65rem;">Active</span></td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td>8849 Redding St</td>
+          <td>$649,000</td>
+          <td>$254</td>
+          <td>2,556</td>
+          <td>3/3</td>
+          <td>5,706</td>
+          <td>2022</td>
+          <td>$800</td>
+          <td>260</td>
+          <td>56.50</td>
+          <td><span class="badge badge-active" style="font-size:0.65rem;">Active</span></td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td>6432 Brynwyck Ln</td>
+          <td>$675,000</td>
+          <td>$238</td>
+          <td>2,835</td>
+          <td>3/2</td>
+          <td>5,392</td>
+          <td>2013</td>
+          <td>$800</td>
+          <td>60</td>
+          <td>51.65</td>
+          <td><span class="badge badge-active" style="font-size:0.65rem;">Active</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="font-size: 0.7rem; color: var(--gray-500); margin-top: 0.5rem;">
+    <span style="display:inline-block;width:14px;height:8px;background:var(--gold-light);border:1px solid var(--gold);margin-right:4px;vertical-align:middle;"></span> Top 3 Picks &nbsp;&nbsp;
+    <span style="display:inline-block;width:14px;height:8px;border-left:3px solid var(--orange);background:#fff;margin-right:4px;vertical-align:middle;"></span> Pending
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION 6: METHODOLOGY ═══════════════════ -->
+<section>
+  <h2 class="section-header">Methodology</h2>
+
+  <div class="narrative" style="margin-bottom: 1.25rem;">
+    <p>Each property is scored 0–100 across five weighted categories. The final composite score is calculated as: <strong>(Value &times; 0.30) + (Condition &times; 0.25) + (Location &times; 0.15) + (Lot &times; 0.15) + (Market &times; 0.15)</strong>. Category weights reflect a buyer-oriented perspective prioritizing value and move-in readiness.</p>
+  </div>
+
+  <div class="method-grid">
+    <div class="method-card">
+      <h4>Value <span class="weight-badge">30%</span></h4>
+      <ul>
+        <li>$/sqft vs. neighborhood median ($195)</li>
+        <li>Price vs. comparable bed count</li>
+        <li>Lot size per dollar spent</li>
+        <li>HOA efficiency (annual cost vs. amenities)</li>
+      </ul>
+    </div>
+    <div class="method-card">
+      <h4>Condition & Upgrades <span class="weight-badge">25%</span></h4>
+      <ul>
+        <li>Year built (25 pts) — newer is better</li>
+        <li>Builder reputation (20 pts)</li>
+        <li>Upgrade keywords in description (30 pts)</li>
+        <li>Photo/staging quality assessment (15 pts)</li>
+        <li>Price-to-age ratio (10 pts)</li>
+      </ul>
+    </div>
+    <div class="method-card">
+      <h4>Location <span class="weight-badge">15%</span></h4>
+      <ul>
+        <li>Proximity to central park (25 pts)</li>
+        <li>Street type — Mews = best (20 pts)</li>
+        <li>Lot position (15 pts)</li>
+        <li>Canal/water proximity (20 pts)</li>
+        <li>School zone quality (20 pts)</li>
+      </ul>
+    </div>
+    <div class="method-card">
+      <h4>Lot Desirability <span class="weight-badge">15%</span></h4>
+      <ul>
+        <li>Lot sqft percentile vs. dataset (40 pts)</li>
+        <li>Corner lot bonus (20 pts)</li>
+        <li>Lot-to-home ratio (20 pts)</li>
+        <li>Usable yard estimate (20 pts)</li>
+      </ul>
+    </div>
+    <div class="method-card">
+      <h4>Market Positioning <span class="weight-badge">15%</span></h4>
+      <ul>
+        <li>DOM vs. 40-day average (30 pts)</li>
+        <li>Price trend alignment (25 pts)</li>
+        <li>Sale-to-list expectation (25 pts)</li>
+        <li>Pending status +5 bonus (20 pts)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SECTION 7: FOOTER ═══════════════════ -->
+<footer class="report-footer">
+  <strong>Disclaimer:</strong> This report is for informational purposes only and does not constitute real estate advice. Property data was gathered from publicly available MLS aggregators (Redfin, Zillow, HAR.com, Trulia), Tarrant County Appraisal District records, and builder websites as of February 26, 2026. Listing prices, days on market, and property details are subject to change without notice. Scoring is based on a proprietary weighted model and reflects relative comparisons within this specific dataset only — scores should not be compared across neighborhoods or markets. Always verify information with a licensed real estate professional before making purchasing decisions.<br><br>
+  <strong>Data Sources:</strong> Redfin.com, Zillow.com, HAR.com, Trulia.com, Tarrant County Appraisal District (tad.org), CMA Association Management, Coldwell Banker, Compass, NewHomeSource.com, David Weekley Homes, Beazer Homes, Peyton Thomas Homes, Congress for the New Urbanism (CNU).<br><br>
+  <strong>Generated:</strong> February 26, 2026 &nbsp;|&nbsp; <strong>Analysis Scope:</strong> 12 listings (9 active + 3 pending) in HomeTown / Brynwyck, North Richland Hills, TX &nbsp;|&nbsp; <strong>Print:</strong> Open in Chrome &rarr; Cmd+P &rarr; Save as PDF
+</footer>
+
+</div><!-- /.report-container -->
+</body>
+</html>

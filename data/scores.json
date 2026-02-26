@@ -1,0 +1,188 @@
+{
+  "metadata": {
+    "generatedDate": "2026-02-26",
+    "scoringVersion": "1.1",
+    "neighborhoodMedianPriceSqft": 195,
+    "neighborhoodMedianPrice": 389000,
+    "avgDaysOnMarket": 40,
+    "weights": {
+      "value": 0.30,
+      "condition": 0.25,
+      "location": 0.15,
+      "lot": 0.15,
+      "market": 0.15
+    }
+  },
+  "scores": [
+    {
+      "id": 1,
+      "address": "8001 Bridge St",
+      "value": 72,
+      "condition": 72,
+      "location": 65,
+      "lot": 85,
+      "market": 20,
+      "finalScore": 65.10,
+      "rank": 6,
+      "analysis": "Strong value proposition with the most square footage in the dataset at $221/sqft — well below the $254/sqft premium some newer homes command. Major systems updated (roof, HVAC, water heaters). The oversized 6,271 sqft corner lot with pool is a standout. However, 245 days on market is a significant red flag suggesting overpricing relative to market expectations for a 2008 home. Negotiation opportunity likely exists."
+    },
+    {
+      "id": 2,
+      "address": "8621 Beetle Nut Ln",
+      "value": 78,
+      "condition": 48,
+      "location": 60,
+      "lot": 88,
+      "market": 35,
+      "finalScore": 62.85,
+      "rank": 10,
+      "analysis": "Best price-per-square-foot ratio at $214/sqft with the largest lot (6,795 sqft) in the entire dataset. However, it's the oldest home (2004) with basic features and no notable upgrades mentioned. The 119 days on market and $15K price cut indicate softening demand. The corner lot and no-carpet floors are positives, but overall condition lags newer inventory."
+    },
+    {
+      "id": 3,
+      "address": "8849 Redding St",
+      "value": 45,
+      "condition": 82,
+      "location": 68,
+      "lot": 60,
+      "market": 22,
+      "finalScore": 56.50,
+      "rank": 11,
+      "analysis": "Newest resale David Weekley (2022 Huntmere plan) with premium finishes and resort-style primary bath. However, $254/sqft is the highest in the dataset and 260 DOM is deeply concerning — the home has been languishing since June 2025, suggesting significant overpricing. Previously sold for $594K in 2023, so asking $649K represents a 9% premium after just 2 years. The market appears to reject this pricing."
+    },
+    {
+      "id": 4,
+      "address": "6432 Brynwyck Ln",
+      "value": 52,
+      "condition": 62,
+      "location": 40,
+      "lot": 55,
+      "market": 42,
+      "finalScore": 51.65,
+      "rank": 12,
+      "analysis": "Only 3bd/2ba at $675K makes this the weakest value proposition — fewer bedrooms and bathrooms than nearly every competing listing. Located in Brynwyck subdivision (separate from HomeTown proper), missing the canal, park, and trail amenities. FSBO status may limit marketing exposure. Meritage build quality is solid but the 2013 vintage is mid-pack with no mentioned upgrades."
+    },
+    {
+      "id": 5,
+      "address": "6105 Parker Blvd",
+      "value": 65,
+      "condition": 85,
+      "location": 62,
+      "lot": 20,
+      "market": 72,
+      "finalScore": 63.85,
+      "rank": 8,
+      "analysis": "Lowest entry price in the dataset ($420K) as brand-new Beazer construction. However, only 2 bedrooms limits resale appeal and buyer pool. Tiny 2,178 sqft lot typical of townhome format. Pending status validates the price point. Best suited for singles, couples, or downsizers wanting new construction at the neighborhood's lowest price."
+    },
+    {
+      "id": 6,
+      "address": "8760 Madrid St",
+      "value": 82,
+      "condition": 72,
+      "location": 65,
+      "lot": 20,
+      "market": 52,
+      "finalScore": 63.15,
+      "rank": 9,
+      "analysis": "Excellent value at $199/sqft for a relatively new (2023) Beazer townhome with 3 beds. Best price-to-newness ratio in the dataset. Gas cooktop, dedicated office, and bonus room are practical upgrades. Small townhome lot is the main drawback. Active listing at 45 DOM is in the normal range. Strong option for budget-conscious buyers who want newer construction."
+    },
+    {
+      "id": 7,
+      "address": "6012 Maybrook Dr",
+      "value": 58,
+      "condition": 90,
+      "location": 60,
+      "lot": 50,
+      "market": 68,
+      "finalScore": 66.60,
+      "rank": 4,
+      "analysis": "Highest-priced listing at $690K but delivers new construction quality from Peyton Thomas Homes in the boutique Villas at Home Town (only 37 lots). 4-bed/3-bath at 2,974 sqft is generous. Pending at 39 DOM demonstrates market acceptance. The 4,922 sqft lot is mid-range. Best for buyers who want brand-new single-family without the townhome format."
+    },
+    {
+      "id": 8,
+      "address": "6221 Winter Park Dr",
+      "value": 55,
+      "condition": 58,
+      "location": 70,
+      "lot": 95,
+      "market": 72,
+      "finalScore": 66.55,
+      "rank": 5,
+      "analysis": "Standout lot: 7,524 sqft is by far the largest in this analysis — 10% bigger than the next closest. Original HomeTown Cottage section (2007) provides mature landscaping and established neighborhood character. Pending at 25 DOM confirms strong demand. The $260/sqft premium reflects lot scarcity value. Best for buyers who prioritize outdoor space and yard in a walkable community."
+    },
+    {
+      "id": 9,
+      "address": "8841 Redding St",
+      "value": 60,
+      "condition": 90,
+      "location": 80,
+      "lot": 30,
+      "market": 65,
+      "finalScore": 66.75,
+      "rank": 3,
+      "analysis": "Brand-new First Texas Homes construction in the Canal District Phase 6 — the newest phase of HomeTown. Park-facing with main-floor primary suite featuring spa-like bath. Premium canal-adjacent location with abundant green space. At $253/sqft it's priced at the market ceiling, but new construction warranty and modern floor plan justify the premium. Only 28 DOM indicates healthy demand."
+    },
+    {
+      "id": 10,
+      "address": "6124 Mayfair Mews",
+      "value": 73,
+      "condition": 80,
+      "location": 82,
+      "lot": 62,
+      "market": 55,
+      "finalScore": 71.75,
+      "rank": 1,
+      "analysis": "Best overall score driven by exceptional location on a Mews street, strong David Weekley build quality (2022), and a gourmet kitchen that rivals $650K+ homes. The $242/sqft pricing is competitive for a Weekley with quartz counters, gas cooktop, glass-front cabinetry, and luxury vinyl plank. WFH-ready with dedicated office. The 5,271 sqft lot offers genuine yard space unlike townhomes. A well-rounded pick at a mid-range price point."
+    },
+    {
+      "id": 11,
+      "address": "8748 Morris Mews",
+      "value": 82,
+      "condition": 75,
+      "location": 80,
+      "lot": 45,
+      "market": 55,
+      "finalScore": 70.35,
+      "rank": 2,
+      "analysis": "Highest value score in the dataset: 5 bedrooms and 3.5 baths at just $208/sqft is extraordinary for a 2022 David Weekley on a Mews street in the Canal District. This is the only 5-bedroom option, making it uniquely suited for larger families or multi-generational households. The Mews location and Canal District adjacency boost the location score significantly. At $595K it undercuts comparable 4-bed homes while offering more space."
+    },
+    {
+      "id": 12,
+      "address": "6137 Marquita Mews",
+      "value": 55,
+      "condition": 78,
+      "location": 85,
+      "lot": 55,
+      "market": 50,
+      "finalScore": 64.50,
+      "rank": 7,
+      "analysis": "Premium waterfront location on Marquita Mews is the best address in the dataset — serene canal views command a lifestyle premium. However, at $242/sqft with higher HOA ($1,764/yr vs $800/yr standard), the total cost of ownership is the highest. The 4-bed/4-bath layout is elegant but the $655K price puts it in competition with the larger 6012 Maybrook at $690K. Best for buyers who prioritize water views and luxury setting over value per square foot."
+    }
+  ],
+  "top3": [
+    {
+      "rank": 1,
+      "id": 10,
+      "address": "6124 Mayfair Mews",
+      "finalScore": 71.75,
+      "justification": "The best all-around pick balancing quality, location, and price. This 2022 David Weekley Garden home on a Mews street delivers a gourmet kitchen with quartz counters, gas cooktop, and glass-front cabinetry — finishes typically found in $650K+ homes — at just $510K ($242/sqft). The dedicated office, spa-like primary suite, and upstairs laundry add practical value. The 5,271 sqft lot provides real yard space, and the Mews street location means lower traffic and a neighborly feel. Strong across every scoring category with no major weaknesses.",
+      "bestSuitedFor": "Move-up buyers or remote workers wanting a modern, well-appointed home with dedicated office space in a walkable neighborhood at a competitive price point."
+    },
+    {
+      "rank": 2,
+      "id": 11,
+      "address": "8748 Morris Mews",
+      "finalScore": 70.35,
+      "justification": "The undisputed value champion: 5 bedrooms and 2,866 sqft at $208/sqft is the best dollar-per-square-foot ratio for any David Weekley home in HomeTown. Located on Morris Mews in the Canal District, it combines the desirable Mews street premium with canal-adjacent green space. The only 5-bedroom listing means zero direct competition for families needing extra rooms. At $595K, it costs less than most 4-bedroom alternatives while delivering more space.",
+      "bestSuitedFor": "Growing families, multi-generational households, or work-from-home professionals who need maximum bedrooms and living space at the lowest cost per square foot."
+    },
+    {
+      "rank": 3,
+      "id": 9,
+      "address": "8841 Redding St",
+      "finalScore": 66.75,
+      "justification": "The newest construction in the dataset — a brand-new First Texas Homes build in Canal District Phase 6 with full builder warranty. The park-facing orientation and main-floor primary suite with spa bath deliver a modern lifestyle layout. Canal District location means proximity to HomeTown's signature waterways and green spaces. At 28 days on market, demand is confirmed. The $520K price provides new-construction peace of mind without the $650K+ premium of the top-tier David Weekley homes.",
+      "bestSuitedFor": "First-time buyers or downsizers wanting brand-new construction with modern amenities, low maintenance, and a park-facing lifestyle at a moderate price point."
+    }
+  ]
+}
